@@ -1,0 +1,37 @@
+@model Rapor
+@{
+    ViewData["Title"] = Model.Baslik;
+}
+
+<a href="/Raporlar/Liste" class="btn btn-sm btn-outline-secondary mb-3">Listeye Don</a>
+
+<h2>@Model.Baslik</h2>
+
+@if (Model.RaporKategorileri.Count > 0)
+{
+    <p>
+        @foreach (var rk in Model.RaporKategorileri)
+        {
+            <span class="badge bg-secondary">@rk.Kategori.Ad</span>
+        }
+    </p>
+}
+
+@if (Model.YayinTarihi != null)
+{
+    <p class="text-muted">Yayin Tarihi: @Model.YayinTarihi.Value.ToString("dd.MM.yyyy")</p>
+}
+
+@if (!string.IsNullOrEmpty(Model.Ozet))
+{
+    <div class="alert alert-light border">
+        <strong>Ozet:</strong>
+        <p class="mb-0 mt-2">@Model.Ozet</p>
+    </div>
+}
+
+<div class="mt-4">
+    <h5>Icerik</h5>
+    <hr />
+    <div style="white-space: pre-wrap;">@Model.Icerik</div>
+</div>

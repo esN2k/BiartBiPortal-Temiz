@@ -1,0 +1,50 @@
+@model Rapor
+@{
+    ViewData["Title"] = "Yeni Rapor";
+    var kategoriler = ViewBag.Kategoriler as List<Kategori> ?? new List<Kategori>();
+}
+
+<h2>Yeni Rapor</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Baslik</label>
+        <input asp-for="Baslik" class="form-control" />
+        <span asp-validation-for="Baslik" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Ozet</label>
+        <textarea asp-for="Ozet" class="form-control"></textarea>
+        <span asp-validation-for="Ozet" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Icerik</label>
+        <textarea asp-for="Icerik" class="form-control" rows="6"></textarea>
+        <span asp-validation-for="Icerik" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <div class="form-check">
+            <input asp-for="Yayinlandi" class="form-check-input" />
+            <label class="form-check-label" for="Yayinlandi">Yayinla</label>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Kategoriler</label>
+        @foreach (var kategori in kategoriler)
+        {
+            var checkboxId = $"kat_{kategori.Id}";
+            <div class="form-check">
+                <input class="form-check-input" type="checkbox" name="KategoriIdler" value="@kategori.Id" id="@checkboxId" />
+                <label class="form-check-label" for="@checkboxId">@kategori.Ad</label>
+            </div>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-primary">Kaydet</button>
+    <a href="/Rapor/Liste" class="btn btn-secondary">Iptal</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

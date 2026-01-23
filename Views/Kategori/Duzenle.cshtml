@@ -1,0 +1,28 @@
+@model Kategori
+@{
+    ViewData["Title"] = "Kategori Duzenle";
+}
+
+<h2>Kategori Duzenle</h2>
+
+<form method="post">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="OlusturmaTarihi" />
+
+    <div class="mb-3">
+        <label class="form-label">Kategori Adi</label>
+        <input asp-for="Ad" class="form-control" />
+        <span asp-validation-for="Ad" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Aciklama</label>
+        <textarea asp-for="Aciklama" class="form-control"></textarea>
+        <span asp-validation-for="Aciklama" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Guncelle</button>
+    <a href="/Kategori/Liste" class="btn btn-secondary">Iptal</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

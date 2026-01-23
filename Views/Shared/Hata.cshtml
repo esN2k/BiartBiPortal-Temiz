@@ -1,0 +1,14 @@
+@model HataViewModel
+@{
+    ViewData["Title"] = "Hata";
+}
+
+<h1 class="text-danger">Hata.</h1>
+<h2 class="text-danger">Isteginiz islenirken bir sorun olustu.</h2>
+
+@if (Model.IstekIdGoster)
+{
+    <p>
+        <strong>Istek ID:</strong> <code>@Model.IstekId</code>
+    </p>
+}

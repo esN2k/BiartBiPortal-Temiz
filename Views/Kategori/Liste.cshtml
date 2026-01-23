@@ -1,0 +1,32 @@
+@model List<Kategori>
+@{
+    ViewData["Title"] = "Kategori Listesi";
+}
+
+<h2>Kategori Listesi (Admin)</h2>
+<a href="/Kategori/Ekle" class="btn btn-success mb-3">Yeni Kategori</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ad</th>
+            <th>Aciklama</th>
+            <th>Islemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var kategori in Model)
+        {
+            <tr>
+                <td>@kategori.Ad</td>
+                <td>@kategori.Aciklama</td>
+                <td>
+                    <a href="/Kategori/Duzenle/@kategori.Id" class="btn btn-sm btn-primary">Duzenle</a>
+                    <form method="post" action="/Kategori/Sil/@kategori.Id" style="display:inline">
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Emin misiniz?')">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

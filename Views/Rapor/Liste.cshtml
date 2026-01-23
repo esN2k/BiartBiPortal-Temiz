@@ -1,0 +1,48 @@
+@model List<Rapor>
+@{
+    ViewData["Title"] = "Rapor Listesi";
+}
+
+<h2>Rapor Listesi (Admin)</h2>
+<a href="/Rapor/Ekle" class="btn btn-success mb-3">Yeni Rapor</a>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Baslik</th>
+            <th>Durum</th>
+            <th>Kategoriler</th>
+            <th>Islemler</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var rapor in Model)
+        {
+            <tr>
+                <td>@rapor.Baslik</td>
+                <td>
+                    @if (rapor.Yayinlandi)
+                    {
+                        <span class="badge bg-success">Yayinli</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-secondary">Taslak</span>
+                    }
+                </td>
+                <td>
+                    @foreach (var rk in rapor.RaporKategorileri)
+                    {
+                        <span class="badge bg-light text-dark border">@rk.Kategori.Ad</span>
+                    }
+                </td>
+                <td>
+                    <a href="/Rapor/Duzenle/@rapor.Id" class="btn btn-sm btn-primary">Duzenle</a>
+                    <form method="post" action="/Rapor/Sil/@rapor.Id" style="display:inline">
+                        <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Emin misiniz?')">Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
