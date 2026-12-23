@@ -1,6 +1,8 @@
 # BiartBiPortal
 
-A small web portal for publishing reports inside a company. I built it as an internship assignment. It is a prototype and has not been used in production.
+A small web portal for publishing reports inside a company.
+
+Status: prototype, not used in production. I built it on my own as an internship assignment.
 
 ## What it does
 
